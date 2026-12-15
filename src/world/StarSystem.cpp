@@ -4,6 +4,8 @@
 #include "util/Utils.h"
 #include "world/World.h"
 
+// Two constructors: cringe workaround for the public constructor not being able to create a localgen in the 
+// initializer list and access it in the body at the same time
 StarSystem::StarSystem(uint localSeed, Region region): StarSystem(LocalGen(localSeed), region) {};
 
 StarSystem::StarSystem(LocalGen&& gen, Region region): star(gen, region) {

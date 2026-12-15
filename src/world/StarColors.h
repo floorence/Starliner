@@ -1,11 +1,5 @@
 #pragma once
 
-/**
- * each star gets a random mass which is used to calculate its temperature and luminosity.
- * in order to have the colours have more of an equal chance of showing, relation of mass to temperature is linear
- * even though that's not the case in real life, and temperature in kilo-Kelvin is within [2, 18], even though stars
- * can be much hotter in real life.
- */
 namespace StarColors {
     /**
      * r = 100            [2, 10)

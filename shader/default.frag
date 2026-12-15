@@ -180,7 +180,7 @@ void main() {
 
     vec3 ambient = 0.2 * texColor;
     result += ambient;
-
+    // original colour tinting mode which is unused for now
 	// result = mix(result, tintColor.rgb, tintColor.a);
     
     FragColor = vec4(result, 1.0);

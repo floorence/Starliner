@@ -86,7 +86,7 @@ void World::update(float deltaTime) {
                     }
                 } else {
                     Log::warn("World", fmt::format("tried to update a region {} {} {} that wasn't loaded!", r.x, r.y, r.z));
-                    throw(1);
+                    // throw(1);
                 }
             }
         }
