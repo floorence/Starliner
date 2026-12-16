@@ -12,9 +12,9 @@ World::World(uint seed, LightController* lc): gen(seed), lc(lc) {
 void World::onPlayerPosition(glm::vec3 pos) {
     playerPos = pos;
     Region newRegion = {
-        static_cast<int>(std::floor(pos.x / REGION_SIZE)),
-        static_cast<int>(std::floor(pos.y / REGION_SIZE)), 
-        static_cast<int>(std::floor(pos.z / REGION_SIZE))
+        static_cast<int>(std::floor(pos.x / RegionSize::SIZE)),
+        static_cast<int>(std::floor(pos.y / RegionSize::SIZE)), 
+        static_cast<int>(std::floor(pos.z / RegionSize::SIZE))
     };
 
     if (newRegion == playerRegion) return;

@@ -1,7 +1,7 @@
 #include "DebugMenu.h"
 #include "gui/element/TextButton.h"
 #include "util/Constants.h"
-#include "world/World.h"
+#include "world/RegionSize.h"
 
 DebugMenu::DebugMenu(Player* player): player(player) {
     initialize();
@@ -37,9 +37,9 @@ void DebugMenu::setStarSystems(std::vector<StarSystem*> starSystems) {
 
             glm::vec3 starPos = starSystems[i]->starLightData.position;
             Region region = {
-                static_cast<int>(std::floor(starPos.x / World::REGION_SIZE)),
-                static_cast<int>(std::floor(starPos.y / World::REGION_SIZE)), 
-                static_cast<int>(std::floor(starPos.z / World::REGION_SIZE))
+                static_cast<int>(std::floor(starPos.x / RegionSize::SIZE)),
+                static_cast<int>(std::floor(starPos.y / RegionSize::SIZE)), 
+                static_cast<int>(std::floor(starPos.z / RegionSize::SIZE))
             };
             std::string regionStr = fmt::format("Region: {}, {}, {}", region.x, region.y, region.z);
             entries[i].regionText.setText(regionStr);
