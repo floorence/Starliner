@@ -11,8 +11,6 @@
 
 class World: public Drawable3D {
 public:
-    static const int REGION_SIZE = 64;
-
     World(uint seed, LightController* lc);
 
     void onPlayerPosition(glm::vec3 pos);

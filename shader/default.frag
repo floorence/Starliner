@@ -163,13 +163,14 @@ float overlay(float base, float blend) {
 void main() {
 	vec3 normal = normalize(normal);
 	vec3 viewDirection = normalize(camPos - crntPos);
-    vec3 texColor = getColorFromSource();
+    vec3 texColor = getColorFromSource() * 10; // there are extremely bright light sources in the world so make objects brighter to still be visible
     if (tintColor != vec4(0)) {
-        texColor = vec3(
+        vec3 tinted = vec3(
             max(0, overlay(tintColor.r, texColor.r)),
             max(0, overlay(tintColor.g, texColor.g)),
             max(0, overlay(tintColor.b, texColor.b))
         );
+        texColor = mix(texColor, tinted, tintColor.a);
     }
     vec3 specColor = (colorSource == COLOR_SOURCE_TEXTURE) ? vec3(texture(material.specular, texCoord)) : vec3(getBrightness(texColor));
 
